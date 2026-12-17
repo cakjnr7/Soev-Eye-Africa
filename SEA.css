@@ -276,11 +276,19 @@
             padding: clamp(26px, 4vw, 42px);
             border: 1px solid rgba(51, 47, 47, 0.18);
             background: rgba(255,255,255,.055);
+            transition: background .25s ease, color .25s ease, transform .25s ease;
+        }
+        .about-card:hover {
+            color: var(--forest);
+            background: var(--white);
+            transform: translateY(-4px);
         }
         .card-mark { display: grid; width: 46px; height: 46px; margin-bottom: 24px; place-items: center; border-radius: 50%; color: var(--forest-dark); background: var(--lime); }
         .card-mark svg { width: 23px; height: 23px; }
         .about-card h3 { margin-bottom: 11px; font-family: Georgia, "Times New Roman", serif; font-size: 1.65rem; font-weight: 500; }
         .about-card p { margin-bottom: 0; color: rgba(250, 247, 247, 0.75); }
+        .about-card:hover h3,
+        .about-card:hover p { color: var(--forest); }
 
         .work-section { background: var(--cream); }
         .work-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
@@ -290,12 +298,20 @@
             border-top: 3px solid var(--leaf);
             background: var(--white);
             box-shadow: 0 12px 35px rgba(22, 52, 36, .055);
-            transition: transform .25s ease, box-shadow .25s ease;
+            transition: transform .25s ease, box-shadow .25s ease, background .25s ease, color .25s ease;
         }
-        .work-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(22, 52, 36, .11); }
+        .work-card:hover {
+            transform: translateY(-6px);
+            color: var(--white);
+            background: var(--forest);
+            box-shadow: 0 20px 40px rgba(22, 52, 36, .11);
+        }
         .work-number { display: block; margin-bottom: 27px; color: #8ca878; font-family: Georgia, "Times New Roman", serif; font-size: 1.2rem; }
         .work-card h3 { margin-bottom: 13px; color: var(--forest); font-family: Georgia, "Times New Roman", serif; font-size: 1.45rem; font-weight: 500; line-height: 1.2; }
         .work-card p { margin-bottom: 0; color:#243f08; font-size: .94rem; }
+        .work-card:hover .work-number,
+        .work-card:hover h3,
+        .work-card:hover p { color: var(--white); }
 
         .contact-section { color: var(--ink); background: #e9eee4; }
         .contact-panel {
@@ -368,8 +384,43 @@
         .footer-bottom { display: flex; justify-content: space-between; gap: 20px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.16); font-size: .84rem; }
         .footer-bottom p { margin-bottom: 0; }
 
+        .projects-section { background: #edf1e8; }
+        .projects-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+        .project-card { overflow: hidden; border: 1px solid rgba(24,55,37,.09); background: var(--white); box-shadow: 0 16px 42px rgba(24,55,37,.07); }
+        .project-image-wrap { height: 290px; overflow: hidden; }
+        .project-image-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform .55s ease; }
+        .project-card:hover .project-image-wrap img { transform: scale(1.035); }
+        .project-content { padding: clamp(28px, 4vw, 42px); }
+        .project-type { margin-bottom: 10px; color: #718b50; font-size: .74rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+        .project-content h3 { margin-bottom: 14px; color: var(--forest); font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.7rem, 3vw, 2.25rem); font-weight: 500; }
+        .project-content > p:not(.project-type) { color: var(--muted); }
+        .project-details { display: grid; gap: 10px; margin: 24px 0 0; padding-top: 20px; border-top: 1px solid #dde5d8; }
+        .project-details div { display: grid; grid-template-columns: 150px 1fr; gap: 12px; }
+        .project-details dt { color: var(--forest); font-size: .78rem; font-weight: 800; text-transform: uppercase; }
+        .project-details dd { margin: 0; color: var(--muted); }
+
+        .staff-hero { background: linear-gradient(120deg, var(--forest-dark), #1f5638); color: var(--white); }
+        .staff-hero-inner { width: min(var(--content), calc(100% - 48px)); margin: 0 auto; padding: 82px 0 88px; }
+        .staff-hero .eyebrow { color: var(--lime); }
+        .staff-hero h1 { max-width: 850px; margin-bottom: 18px; font-size: clamp(3rem, 7vw, 5.5rem); }
+        .staff-hero-inner > p:last-child { max-width: 690px; margin-bottom: 0; color: rgba(255,255,255,.78); font-size: 1.08rem; }
+        .staff-section { background: var(--cream); }
+        .staff-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+        .staff-card { overflow: hidden; border: 1px solid rgba(24,55,37,.09); background: var(--white); box-shadow: 0 14px 38px rgba(24,55,37,.06); }
+        .staff-card:nth-child(4) { grid-column: 1 / 2; margin-left: calc(50% + 11px); width: calc(100% - 11px); }
+        .staff-card:nth-child(5) { grid-column: 2 / 3; margin-left: calc(50% + 11px); width: calc(100% - 11px); }
+        .staff-photo { height: 360px; background: #edf1e8; }
+        .staff-photo img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+        .staff-info { min-height: 118px; padding: 24px 26px; }
+        .staff-info h2 { margin-bottom: 6px; color: var(--forest); font-family: Georgia, "Times New Roman", serif; font-size: 1.42rem; font-weight: 500; }
+        .staff-info p { margin-bottom: 0; color: #64736a; font-size: .92rem; font-weight: 700; }
+
         @media (max-width: 900px) {
             .work-grid { grid-template-columns: repeat(2, 1fr); }
+            .projects-grid { grid-template-columns: 1fr; }
+            .staff-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .staff-card:nth-child(4), .staff-card:nth-child(5) { grid-column: auto; margin-left: 0; width: 100%; }
+            .staff-card:last-child { grid-column: 1 / -1; width: calc(50% - 11px); justify-self: center; }
             .contact-details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .contact-detail:last-child { grid-column: 1 / -1; }
             .footer-grid { grid-template-columns: 1.2fr 1fr; }
@@ -411,6 +462,13 @@
             .about-cards { grid-template-columns: 1fr; }
             .work-grid { grid-template-columns: 1fr; }
             .work-card { min-height: auto; }
+            .projects-grid { grid-template-columns: 1fr; }
+            .project-image-wrap { height: 230px; }
+            .project-details div { grid-template-columns: 1fr; gap: 3px; }
+            .staff-hero-inner { width: calc(100% - 40px); padding: 64px 0 70px; }
+            .staff-grid { grid-template-columns: 1fr; }
+            .staff-card:last-child { grid-column: auto; width: 100%; }
+            .staff-photo { height: 330px; }
             .contact-panel { padding: 34px 20px; }
             .contact-details { grid-template-columns: 1fr; }
             .contact-detail:last-child { grid-column: auto; }
